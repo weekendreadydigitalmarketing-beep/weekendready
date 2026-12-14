@@ -29,6 +29,10 @@
 <meta name="twitter:image" content="https://weekendreadydigitalmarketing-beep.github.io/weekendready/assets/og-image.png">
 <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- GoatCounter: visit statistics without cookies · https://weekendreadyapp.goatcounter.com -->
+<script>window.goatcounter = { path: function () { var h = (location.hash || '').slice(1); return '/' + (h || 'home'); } };</script>
+<script data-goatcounter="https://weekendreadyapp.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "WeekendReady", "url": "https://weekendreadydigitalmarketing-beep.github.io/weekendready/", "description": "Ready-made one-day city walks: free PDF guides, short walks, places to eat, Christmas markets and a route planner for Wrocław, Kraków, Warsaw, Gdańsk, Poznań and Prague.", "inLanguage": "en"}, {"@type": "Organization", "name": "WeekendReady", "url": "https://weekendreadydigitalmarketing-beep.github.io/weekendready/", "logo": "https://weekendreadydigitalmarketing-beep.github.io/weekendready/assets/icon-512.png", "description": "Student project at Wrocław University of Science and Technology (DMSM course, 2026)."}]}</script>
 <style>
 @font-face{font-family:'Poppins';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/poppins-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -3034,7 +3038,7 @@ if (typeof module !== 'undefined') module.exports = WRPDF;
      Counts page views, PDF downloads, saves and shares for ALL visitors of the published site.
      Runs only on a real website (https, e.g. GitHub Pages). It is off on localhost, in a file
      opened from disk and inside claude.ai. Stats: https://<GC_CODE>.goatcounter.com */
-  const GC_CODE = 'weekendready';
+  const GC_CODE = 'weekendreadyapp';
   const gcOn = (() => {
     try {
       return !!GC_CODE && !inViewer() && location.protocol === 'https:' &&
@@ -3049,20 +3053,19 @@ if (typeof module !== 'undefined') module.exports = WRPDF;
     if (gc && typeof gc.count === 'function') { try { gc.count(o); } catch (e) { /* analytics must never break the app */ } }
     else if (gcQueue.length < 60) gcQueue.push(o);
   }
+  let gcFirstPv = true;
   if (gcOn) {
-    window.goatcounter = { no_onload: true };
-    const sc = document.createElement('script');
-    sc.async = true;
-    sc.src = 'https://gc.zgo.at/count.js';
-    sc.setAttribute('data-goatcounter', GC_URL + '/count');
-    sc.onload = () => { while (gcQueue.length) gcSend(gcQueue.shift()); };
-    document.head.appendChild(sc);
+    const tag = document.querySelector('script[data-goatcounter]');
+    const flush = () => { while (gcQueue.length && window.goatcounter && typeof window.goatcounter.count === 'function') gcSend(gcQueue.shift()); };
+    if (tag) tag.addEventListener('load', flush);
+    flush();
   }
   const GC_VIEW = { home: 'City home', cities: 'City picker', trips: 'Trip library', free: 'Free short walks', events: 'Events', blog: 'Blog', studio: 'Create route', saved: 'Saved', dashboard: 'Dashboard', concept: 'About' };
   function gcTrack(type, key, ch) {
     if (!gcOn) return;
     const k = String(key || '');
     if (type === 'pv') {
+      if (gcFirstPv && !k.startsWith('city:')) { gcFirstPv = false; return; } /* the snippet in <head> counts the first view */
       if (k.startsWith('city:')) { const c = getCity(k.slice(5)); gcSend({ path: '/city-' + k.slice(5), title: 'City: ' + (c ? c.name : k.slice(5)) }); return; }
       let h = '';
       try { h = (location.hash || '').slice(1); } catch (e) { h = ''; }
