@@ -18,7 +18,12 @@ Places without a Wikipedia article (e.g. Bernatka footbridge, Mariacka Street, P
 
 ## Fonts
 - Poppins – Google Fonts, SIL Open Font License 1.1
-- Overpass – Google Fonts, SIL Open Font License 1.1
+- Overpass Mono – SIL Open Font License 1.1
+- Literata – SIL Open Font License 1.1
+- All fonts are self-hosted from the `fonts/` folder (files from Fontsource).
 
 ## AI use
-Parts of the code, content and research were prepared with the help of Claude (Anthropic) and reviewed by the team. See the AI-use log in the DMSM project report.
+Parts of the code, content, research and the illustrations (SVG drawn in code, the social preview image and icons) were prepared with the help of Claude (Anthropic) and reviewed by the team. Every page says so in the footer. See the AI-use log in the DMSM project report.
+
+## Analytics
+GoatCounter (https://www.goatcounter.com) – privacy-friendly, no cookies.

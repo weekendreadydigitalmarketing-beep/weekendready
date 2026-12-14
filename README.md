@@ -16,6 +16,7 @@
 - **Saved** – your routes, lunch picks, events and blog posts (stored in your browser only)
 - **Photos** – loaded from Wikimedia Commons (free licences only), author and licence shown on each photo
 - **Light / dark / auto theme**, Poppins font, traffic-light loading screen
+- **Illustrations and animation** – animated city scenes (clouds, water, lamps, snow on Christmas markets), scroll-in sections, people illustrations, a branded 404 page
 
 ## Run it
 
@@ -40,25 +41,35 @@ The `.nojekyll` file tells GitHub Pages to serve the files as they are.
 ```
 .
 ├── index.html          # the whole app (HTML + CSS + JS in one file)
-├── assets/
-│   └── brand/          # logo (SVG/PNG) and brand kit
-├── docs/
-│   └── BRAND.md        # colours, fonts, brand personality
-├── CREDITS.md          # data and photo sources
+├── 404.html            # branded "page not found"; /weekendready/trips etc. redirect into the app
+├── fonts/              # Poppins, Overpass Mono, Literata (woff2, self-hosted, SIL OFL)
+├── assets/             # favicon, app icons, og-image.png (link preview on social media)
+├── site.webmanifest    # "Add to home screen" on phones
+├── sitemap.xml         # for Google Search Console
+├── BRAND.md            # colours, fonts, brand personality
+├── CREDITS.md          # data and photo sources, AI use
 ├── LICENSE
-├── .nojekyll
-└── .gitignore
+└── .nojekyll
 ```
+
+## Sharing and search
+
+- Links shared on Facebook, LinkedIn, WhatsApp, Messenger and X show a preview card (title, description and `assets/og-image.png`).
+- To appear in Google: add the site in [Google Search Console](https://search.google.com/search-console) as a *URL prefix* property, verify with the HTML tag method (paste the `<meta name="google-site-verification">` line into the `<head>` of `index.html`) and submit `sitemap.xml`.
 
 ## Data and privacy
 
+- **AI-generated content:** parts of the site (code, route descriptions, blog texts, illustrations) were made with AI (Claude, Anthropic) and reviewed by the team. This is stated at the bottom of every page.
 - City data (sights, lunch places, Christmas markets) was checked in October 2026 against Wikipedia, OpenStreetMap and official city and organiser websites. Opening hours change – check them on the day.
 - Where a fact could not be confirmed, the app says so (e.g. “Dates not announced yet”).
-- The app has no account, no analytics and no ad cookies. Saved routes stay in the browser’s local storage on your device.
+- The app sets **no cookies** and has no accounts. Saved routes, lunch picks and the theme stay in the browser’s local storage on your device.
+- **Visit tracking:** the published site counts page views, PDF downloads, saves and shares with [GoatCounter](https://www.goatcounter.com) (open source, no cookies, no personal data, no IP addresses stored), so no cookie banner is needed. Counting is off on `localhost`, in a file opened from disk and inside claude.ai.
+- Stats: `https://weekendready.goatcounter.com`. To use another GoatCounter account, change `GC_CODE` in `index.html`.
+- Campaign links: add `?utm_source=instagram` (or `tiktok`, `facebook`, `reddit`, `qr` …) to links in bios, posts and QR codes, and GoatCounter shows where visits came from under *Campaigns*.
 
 ## Tech
 
-Plain HTML, CSS and JavaScript in one file. Photos via the Wikipedia/Wikimedia API. PDFs and `.ics` calendar files are generated in the browser.
+Plain HTML, CSS and JavaScript in one file, fonts served from this repository (no Google Fonts requests). Photos via the Wikipedia/Wikimedia API. Illustrations are SVG drawn in code; animations switch off when the device asks for reduced motion. PDFs and `.ics` calendar files are generated in the browser.
 
 ## Licence
 
